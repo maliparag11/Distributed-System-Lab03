@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clientservice
+  namespace: distributed-systems-lab-3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clientservice
+  template:
+    metadata:
+      labels:
+        app: clientservice
+    spec:
+      containers:
+      - name: client
+        image: clientservice:1
+        ports:
+        - containerPort: 8081
